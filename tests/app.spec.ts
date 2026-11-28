@@ -173,3 +173,29 @@ test('the diary opens with a food from a deep link already searched', async ({ p
   await expect(lunch.getByRole('textbox').first()).toHaveValue('Mandle')
   await expect(lunch.getByRole('button', { name: /Mandle/ }).first()).toBeVisible()
 })
+
+test('workout logger: typing key by key keeps decimals and refuses values the database would reject', async ({
+  page,
+}) => {
+  await page.goto('/preview/train')
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await page.getByTestId('start-workout').click()
+  await page.getByTestId('add-exercise').click()
+  await page.getByTestId('exercise-search').fill('bench press')
+  await page.getByTestId('pick-barbell-bench-press').click()
+  const ex = page.getByTestId('exercise-barbell-bench-press')
+  const weight = ex.getByLabel('kg').first()
+  const reps = ex.getByLabel(/Opak|Reps/).first()
+  // "22,5" typed key by key used to become 225 kg: the comma vanished after "22"
+  await weight.pressSequentially('22,5')
+  await expect(weight).toHaveValue('22,5')
+  await reps.pressSequentially('-5') // not a valid count: nothing is stored
+  await reps.blur()
+  await expect(weight).toHaveValue('22.5')
+  await expect(reps).toHaveValue('')
+  const sets = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('blwb-session-v1') ?? '{}').state.active.exercises[0].sets[0],
+  )
+  expect(sets).toMatchObject({ weightKg: 22.5, reps: null })
+})
