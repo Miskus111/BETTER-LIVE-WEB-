@@ -9,6 +9,7 @@
     "lint": "eslint",
     "check:data": "tsx --tsconfig scripts/tsconfig.json scripts/check-data.ts",
     "check:unused": "tsx --tsconfig scripts/tsconfig.json scripts/check-unused.ts",
+    "check:deploy": "tsx --tsconfig scripts/tsconfig.json scripts/check-deploy.ts",
     "gen:placeholders": "tsx --tsconfig scripts/tsconfig.json scripts/gen-placeholders.tsx",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
