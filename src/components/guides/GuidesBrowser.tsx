@@ -4,23 +4,46 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
-import { BODY_GUIDES, GUIDE_CATEGORIES, GUIDE_CATEGORY, type GuideCategory } from '@/data/body-guides'
-import { searchGuides } from '@/lib/guide-search'
+import type { BodyGuide, GuideCategory } from '@/data/body-guides'
+import { norm, searchGuides } from '@/lib/guide-search'
 import { cx } from '@/lib/format'
 import { GuideIcon } from './GuideIcon'
 
 const SUGGESTIONS = ['spánek', 'kofein', 'mobil', 'hubnutí', 'stres', 'záda']
 
-/** Search box + category chips over the body guides; state lives in the URL (?q=…&k=…) so it can be shared. */
-export function GuidesBrowser() {
+/** What a guide card needs; the full article text (for search) loads only once someone types. */
+export type GuideCard = Pick<BodyGuide, 'slug' | 'title' | 'hook' | 'icon'> & { category: GuideCategory }
+
+/**
+ * Search box + category chips over the body guides; state lives in the URL (?q=…&k=…) so it can be shared.
+ * The cards come from the server as props: the full text of every guide (~75 KB gz) is fetched on the first
+ * search instead of with the page; until it arrives, the search looks at titles and hooks.
+ */
+export function GuidesBrowser({
+  guides,
+  categories,
+}: {
+  guides: GuideCard[]
+  categories: { id: GuideCategory; label: string }[]
+}) {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
   const [q, setQ] = useState(params.get('q') ?? '')
   const initialK = params.get('k')
   const [cat, setCat] = useState<GuideCategory | 'all'>(
-    GUIDE_CATEGORIES.some((c) => c.id === initialK) ? (initialK as GuideCategory) : 'all',
+    categories.some((c) => c.id === initialK) ? (initialK as GuideCategory) : 'all',
   )
+  const [full, setFull] = useState<BodyGuide[] | null>(null)
+  const searching = q.trim() !== ''
+  useEffect(() => {
+    if (!searching || full) return
+    let live = true
+    void import('@/data/body-guides').then((m) => live && setFull(m.BODY_GUIDES))
+    return () => {
+      live = false
+    }
+  }, [searching, full])
 
   // keep the URL in sync without adding history entries on every keystroke — and only when the
   // filters actually changed, so a pending update can never pull the reader back after they click a link
@@ -37,9 +60,18 @@ export function GuidesBrowser() {
     return () => clearTimeout(t)
   }, [q, cat, pathname, router, current])
 
-  const matches = useMemo(() => searchGuides(BODY_GUIDES, q), [q])
-  const shown = matches.filter((g) => cat === 'all' || GUIDE_CATEGORY[g.slug] === cat)
-  const count = (c: GuideCategory) => matches.filter((g) => GUIDE_CATEGORY[g.slug] === c).length
+  const matches = useMemo(() => {
+    if (!searching) return guides
+    if (full) {
+      const bySlug = new Map(guides.map((g) => [g.slug, g]))
+      return searchGuides(full, q).flatMap((g) => bySlug.get(g.slug) ?? [])
+    }
+    // the full text is still loading: titles and hooks only
+    const words = norm(q).split(/\s+/).filter(Boolean)
+    return guides.filter((g) => words.every((w) => norm(`${g.title} ${g.hook}`).includes(w)))
+  }, [guides, full, q, searching])
+  const shown = matches.filter((g) => cat === 'all' || g.category === cat)
+  const count = (c: GuideCategory) => matches.filter((g) => g.category === c).length
 
   return (
     <div className="mt-10">
@@ -70,7 +102,7 @@ export function GuidesBrowser() {
 
         <div className="flex flex-wrap gap-2" role="group" aria-label="Kategorie">
           <Chip on={cat === 'all'} onClick={() => setCat('all')} label="Vše" n={matches.length} />
-          {GUIDE_CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <Chip key={c.id} on={cat === c.id} onClick={() => setCat(c.id)} label={c.label} n={count(c.id)} />
           ))}
         </div>
@@ -82,9 +114,9 @@ export function GuidesBrowser() {
         aria-live="polite"
         data-testid="guides-count"
       >
-        {shown.length === BODY_GUIDES.length
+        {shown.length === guides.length
           ? `${shown.length} průvodců`
-          : `${shown.length} z ${BODY_GUIDES.length} průvodců`}
+          : `${shown.length} z ${guides.length} průvodců`}
       </p>
 
       {shown.length ? (
@@ -100,7 +132,7 @@ export function GuidesBrowser() {
                     <GuideIcon icon={g.icon} />
                   </span>
                   <span className="text-subtle font-mono text-[11px] uppercase">
-                    {GUIDE_CATEGORIES.find((c) => c.id === GUIDE_CATEGORY[g.slug])?.label}
+                    {categories.find((c) => c.id === g.category)?.label}
                   </span>
                 </span>
                 <span className="mt-4 text-[17px] leading-snug font-medium">{g.title}</span>
