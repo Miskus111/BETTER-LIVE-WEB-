@@ -133,6 +133,17 @@ test('progress: weekly volume and strength charts render with a table view', asy
   await expect(page.locator('table').first()).toContainText('kg')
 })
 
+test('weight: measurements typed under "more" survive collapsing the section', async ({ page }) => {
+  await page.goto('/preview/weight')
+  const more = page.getByRole('button', { name: 'Další obvody' })
+  await more.click()
+  await page.getByTestId('weight-form').getByLabel('Paže').fill('34')
+  await more.click()
+  await expect(page.getByTestId('weight-form').getByLabel('Paže')).toBeHidden()
+  await more.click()
+  await expect(page.getByTestId('weight-form').getByLabel('Paže')).toHaveValue('34')
+})
+
 test('weight: trend chart, stats and entries render from weigh-ins', async ({ page }) => {
   await page.goto('/preview/weight')
   await expect(page.getByTestId('weight-chart').locator('.recharts-line-curve')).toBeVisible()

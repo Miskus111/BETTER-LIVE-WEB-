@@ -164,21 +164,21 @@ export function WeightTracker({
           type="button"
           onClick={() => setMore((m) => !m)}
           aria-expanded={more}
+          aria-controls="more-measures"
           className="text-subtle hover:text-fg mt-3 inline-flex items-center gap-1 text-[13.5px]"
         >
           <ChevronDown size={15} className={cx('transition', more && 'rotate-180')} aria-hidden />
           {t('moreMeasures')}
         </button>
-        {more && (
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {EXTRA.map((k) => (
-              <label key={k} className="text-[13.5px]">
-                {t(k)} <span className="text-subtle">(cm)</span>
-                <input name={k} inputMode="decimal" className="field mt-1 !py-1.5" />
-              </label>
-            ))}
-          </div>
-        )}
+        {/* hidden, not unmounted: values typed before collapsing are still saved */}
+        <div id="more-measures" hidden={!more} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {EXTRA.map((k) => (
+            <label key={k} className="text-[13.5px]">
+              {t(k)} <span className="text-subtle">(cm)</span>
+              <input name={k} inputMode="decimal" className="field mt-1 !py-1.5" />
+            </label>
+          ))}
+        </div>
         <div className="mt-4 flex items-center gap-3">
           <button className="btn btn-primary !py-2" disabled={pending}>
             {t('save')}
