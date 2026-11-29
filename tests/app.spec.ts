@@ -234,3 +234,12 @@ test('food diary tells you when deleting an entry fails (no silent failure)', as
   await page.getByRole('button', { name: 'Smazat', exact: true }).first().click()
   await expect(page.getByRole('alert').filter({ hasText: 'Záznam se nepodařilo smazat' })).toBeVisible()
 })
+
+test('supplements: when the data could not be loaded, it says the warnings may be incomplete', async ({
+  page,
+}) => {
+  await page.goto('/preview/stack-load-error')
+  await expect(page.getByTestId('stack-load-error')).toContainText('upozornění na interakce')
+  await page.goto('/preview/stack')
+  await expect(page.getByTestId('stack-load-error')).toHaveCount(0)
+})

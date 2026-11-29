@@ -12,7 +12,7 @@ export default async function SupplementsPage() {
   const t = await getTranslations('supp')
   // today starts at midnight in Prague (the server runs on UTC)
   const since = pragueMidnight(pragueDay(new Date()))
-  const [{ data: stack }, { data: logs }, { data: prefs }] = await Promise.all([
+  const results = await Promise.all([
     db
       .from('user_supplements')
       .select('id, dose_amount, timing, reminder_time, supplements(slug)')
@@ -21,6 +21,9 @@ export default async function SupplementsPage() {
     db.from('supplement_logs').select('user_supplement_id').gte('taken_at', since.toISOString()),
     db.from('preferences').select('medications').eq('user_id', user.id).maybeSingle(),
   ])
+  const [{ data: stack }, { data: logs }, { data: prefs }] = results
+  // an unread medication list would otherwise silently drop the interaction warnings
+  const loadFailed = results.some((r: { error: unknown }) => r.error)
   const taken = new Set((logs ?? []).map((l: { user_supplement_id: string }) => l.user_supplement_id))
   const rows: StackRow[] = (stack ?? []).map(
     (r: {
@@ -41,7 +44,7 @@ export default async function SupplementsPage() {
   return (
     <div>
       <h1 className="display mb-6 text-[44px] md:text-[56px]">{t('title')}</h1>
-      <StackTracker rows={rows} medications={prefs?.medications ?? null} />
+      <StackTracker rows={rows} medications={prefs?.medications ?? null} loadFailed={loadFailed} />
     </div>
   )
 }
