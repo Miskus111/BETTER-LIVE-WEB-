@@ -199,3 +199,13 @@ test('workout logger: typing key by key keeps decimals and refuses values the da
   )
   expect(sets).toMatchObject({ weightKg: 22.5, reps: null })
 })
+
+test('food diary tells you when deleting an entry fails (no silent failure)', async ({ page }) => {
+  // the database is answered here (never the real project): the delete fails
+  await page.route('**/rest/v1/food_logs**', (route) =>
+    route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"down"}' }),
+  )
+  await page.goto('/preview/eat')
+  await page.getByRole('button', { name: 'Smazat', exact: true }).first().click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Záznam se nepodařilo smazat' })).toBeVisible()
+})

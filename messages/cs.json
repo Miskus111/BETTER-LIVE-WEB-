@@ -464,7 +464,8 @@
     "supportLinks": "Linka první psychické pomoci 116 123 (nonstop) · anabell.cz — pomoc při poruchách příjmu potravy",
     "deleteEntry": "Smazat",
     "proteinShort": "bílk.",
-    "saveError": "Jídlo se nepodařilo uložit. Zkontrolujte připojení a zkuste to znovu."
+    "saveError": "Jídlo se nepodařilo uložit. Zkontrolujte připojení a zkuste to znovu.",
+    "deleteError": "Záznam se nepodařilo smazat. Zkontrolujte připojení a zkuste to znovu."
   },
   "supp": {
     "title": "Doplňky",

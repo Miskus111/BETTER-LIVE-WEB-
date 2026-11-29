@@ -102,7 +102,12 @@ export function FoodDiary({
   const remove = (id: string) =>
     start(async () => {
       const db = createClient() as unknown as Db
-      await db.from('food_logs').delete().eq('id', id)
+      const { error: err } = await db.from('food_logs').delete().eq('id', id)
+      if (err) {
+        console.error('[eat] delete failed', err.message)
+        setError(t('deleteError'))
+        return
+      }
       router.refresh()
     })
 
@@ -125,6 +130,11 @@ export function FoodDiary({
 
   return (
     <div className="space-y-4">
+      {error && !open && (
+        <p role="alert" className="text-[13px] text-[#ff9b9b]">
+          {error}
+        </p>
+      )}
       {MEALS.map((meal) => {
         const items = rows.filter((r) => r.meal === meal)
         const kcal = items.reduce((s, r) => s + Number(r.kcal), 0)
