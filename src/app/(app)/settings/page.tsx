@@ -12,14 +12,14 @@ import { deleteAccount, withdrawHealthConsent } from './actions'
 export default async function SettingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ delete?: string; consent?: string }>
+  searchParams: Promise<{ delete?: string; consent?: string; export?: string }>
 }) {
   const { user, profile, supabase } = await requireAppUser()
   const plan = await getPlan(supabase, user.id)
   const free = isFreeMode()
   const t = await getTranslations('settings')
   const c = await getTranslations('common')
-  const { delete: del, consent } = await searchParams
+  const { delete: del, consent, export: exp } = await searchParams
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="display text-[44px]">{t('title')}</h1>
@@ -71,9 +71,15 @@ export default async function SettingsPage({
       <section className="card mt-4 p-5">
         <h2 className="eyebrow mb-3">{t('privacy')}</h2>
         <div className="flex flex-col gap-3">
-          <a href="/api/me/export" className="btn btn-ghost justify-start !py-2" download>
+          {/* no download attribute: the server sends it as an attachment, and a failure can then bring you back here */}
+          <a href="/api/me/export" className="btn btn-ghost justify-start !py-2">
             <Download size={15} aria-hidden /> {t('export')}
           </a>
+          {exp === 'error' && (
+            <p className="text-[13px] text-[#ff9b9b]" role="alert">
+              {t('exportError')}
+            </p>
+          )}
           <form action={withdrawHealthConsent}>
             <button className="btn btn-ghost w-full justify-start !py-2 text-left !whitespace-normal">
               <ShieldOff size={15} className="shrink-0" aria-hidden /> {t('withdrawConsent')}
