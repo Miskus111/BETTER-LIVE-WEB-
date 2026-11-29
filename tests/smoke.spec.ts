@@ -180,6 +180,23 @@ test('blood pressure check uses ESC 2024 categories and the higher of both numbe
   await expect(bp.getByTestId('bp-result')).toContainText('Nezvýšený')
 })
 
+test('waist check: NICE bands from waist and height, with the waist limit for that height', async ({
+  page,
+}) => {
+  await page.goto('/jak-funguje-telo/bmi-a-pas')
+  const w = page.getByTestId('waist-check')
+  await expect(w.getByTestId('waist-ratio')).toHaveText('0,48') // default 84 / 175
+  await expect(w.getByTestId('waist-result')).toContainText('Bez zvýšeného rizika')
+  await expect(w.getByTestId('waist-limit')).toContainText('do 87 cm')
+  await w.getByTestId('waist-cm').fill('90')
+  await w.getByTestId('height-cm').fill('180')
+  await expect(w.getByTestId('waist-result')).toContainText('Zvýšené riziko') // exactly 0.5
+  await w.getByTestId('waist-cm').fill('110')
+  await expect(w.getByTestId('waist-result')).toContainText('Vysoké riziko')
+  await w.getByTestId('waist-cm').fill('5')
+  await expect(w.getByTestId('waist-result')).toHaveCount(0)
+})
+
 test('water calculator: EFSA totals and sweat loss from weighing', async ({ page }) => {
   await page.goto('/jak-funguje-telo/pitny-rezim')
   const w = page.getByTestId('water-calc')
@@ -199,10 +216,14 @@ test('tools: homepage teaser leads to all calculators, each opens inside its gui
   await page.getByTestId('all-tools').click()
   await expect(page).toHaveURL(/\/nastroje$/)
   const cards = page.getByTestId('tool-cards').getByRole('link')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
   await cards.first().click()
   await expect(page).toHaveURL(/\/jak-funguje-telo\/energie-a-kofein#try$/)
   await expect(page.getByTestId('caffeine-calc')).toBeVisible()
+  await page.goBack()
+  await page.getByTestId('tool-cards').getByRole('link').last().click()
+  await expect(page).toHaveURL(/\/jak-funguje-telo\/bmi-a-pas#try$/)
+  await expect(page.getByTestId('waist-check')).toBeVisible()
 })
 
 test('tool edge cases: drink after midnight, low blood pressure, quiet sound has no limit', async ({

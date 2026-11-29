@@ -8,9 +8,9 @@ import { TOOLS } from '@/data/tools'
 
 export const metadata: Metadata = withShare(
   {
-    title: 'Kalkulačky zdraví — kofein, tlak, bílkoviny, voda, hlasitost',
+    title: 'Kalkulačky zdraví — kofein, tlak, bílkoviny, voda, hlasitost, pas',
     description:
-      'Interaktivní kalkulačky podle WHO, EFSA a lékařských doporučení: kolik kofeinu zbude do spánku, co znamená váš tlak, kolik bílkovin a vody potřebujete a jak dlouho je hlasitost bezpečná.',
+      'Interaktivní kalkulačky podle WHO, EFSA a lékařských doporučení: kolik kofeinu zbude do spánku, co znamená váš tlak, kolik bílkovin a vody potřebujete, jak dlouho je hlasitost bezpečná a jestli je pas pod polovinou výšky.',
     alternates: { canonical: '/nastroje' },
   },
   '/nastroje',

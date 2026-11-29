@@ -1,8 +1,15 @@
 import Link from 'next/link'
-import { ArrowRight, Beef, Coffee, Droplet, Headphones, HeartPulse } from 'lucide-react'
+import { ArrowRight, Beef, Coffee, Droplet, Headphones, HeartPulse, Ruler } from 'lucide-react'
 import { TOOLS } from '@/data/tools'
 
-const ICONS = { coffee: Coffee, headphones: Headphones, beef: Beef, heart: HeartPulse, droplet: Droplet }
+const ICONS = {
+  coffee: Coffee,
+  headphones: Headphones,
+  beef: Beef,
+  heart: HeartPulse,
+  droplet: Droplet,
+  ruler: Ruler,
+}
 
 /** Grid of the interactive calculators; each card opens the tool inside its guide. */
 export function ToolCards({ limit }: { limit?: number }) {

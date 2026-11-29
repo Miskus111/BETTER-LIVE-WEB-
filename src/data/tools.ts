@@ -4,7 +4,7 @@ export interface ToolInfo {
   title: string
   text: string
   basis: string
-  icon: 'coffee' | 'headphones' | 'beef' | 'heart' | 'droplet'
+  icon: 'coffee' | 'headphones' | 'beef' | 'heart' | 'droplet' | 'ruler'
 }
 
 export const TOOLS: ToolInfo[] = [
@@ -42,5 +42,12 @@ export const TOOLS: ToolInfo[] = [
     text: 'Vyberte hlasitost sluchátek nebo koncertu a zjistěte týdenní „příděl“ pro uši.',
     basis: 'WHO — bezpečný poslech',
     icon: 'headphones',
+  },
+  {
+    guide: 'bmi-a-pas',
+    title: 'Je váš pas pod polovinou výšky',
+    text: 'Pas a výška stačí — poměr ukáže riziko tuku kolem orgánů lépe než BMI.',
+    basis: 'NICE NG246 (2025)',
+    icon: 'ruler',
   },
 ]
