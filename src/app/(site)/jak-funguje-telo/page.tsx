@@ -3,7 +3,7 @@ import { withShare } from '@/lib/share-meta'
 import type { Metadata } from 'next'
 import Link from '@/components/ui/Link'
 import { ArrowRight, BookA, Calculator, HelpCircle } from 'lucide-react'
-import { BODY_GUIDES } from '@/data/body-guides'
+import { BODY_GUIDES, GUIDE_CATEGORIES, GUIDE_CATEGORY } from '@/data/body-guides'
 import { Suspense } from 'react'
 import { GuideIcon } from '@/components/guides/GuideIcon'
 import { GuidesBrowser } from '@/components/guides/GuidesBrowser'
@@ -88,7 +88,16 @@ export default function BodyGuidesHub() {
 
       {/* the full list is rendered on the server inside Suspense fallback, so search engines see every guide */}
       <Suspense fallback={<StaticList />}>
-        <GuidesBrowser />
+        <GuidesBrowser
+          guides={BODY_GUIDES.map((g) => ({
+            slug: g.slug,
+            title: g.title,
+            hook: g.hook,
+            icon: g.icon,
+            category: GUIDE_CATEGORY[g.slug],
+          }))}
+          categories={GUIDE_CATEGORIES}
+        />
       </Suspense>
 
       <section className="card mt-12 p-5 md:p-6" aria-labelledby="levels">
