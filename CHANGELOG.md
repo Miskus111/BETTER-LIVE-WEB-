@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.3 — Spolehlivost dat a rychlost (29. 11. 2026)
+
+- **Nová kalkulačka:** „Je váš pas pod polovinou výšky?“ v průvodci BMI a pas — poměr pasu k výšce podle
+  britského NICE (NG246, 2025), s hranicí pro vaši výšku.
+- **Rychlejší přehled průvodců:** 109 → 33 KB JavaScriptu; plné texty 63 průvodců se stáhnou až při prvním
+  hledání.
+- **Aplikace — žádná tichá ztráta dat:** smazaná laboratorní hodnota se neuloží jako 0; míry pod „Další obvody“
+  se po sbalení neztratí; nepovedené načtení starých rekordů nepřepíše rekord nižší hodnotou; check-in nejde
+  uložit, když se nenačetly uložené hodnoty; vlastní alergie se při úpravě profilu nesmažou; váha se nezdvojí.
+- **Aplikace — chyby se hlásí:** odvolání souhlasu, smazání účtu, export dat, mazání záznamů, nenačtená data
+  (i upozornění, že varování na interakce doplňků nemusí být úplná).
+- **Aplikace — drobnosti:** váha a výška s desetinnou čárkou v úvodním dotazníku; nepotvrzený e-mail při přihlášení
+  vysvětlí a nabídne nový odkaz; smazání vážení se nejdřív zeptá; export obsahuje všechna data; kouč nenechává
+  prázdné konverzace; obrazovky, které ukládají, načítají asi o polovinu méně JavaScriptu.
+
 ## 0.6.2 — Hledání, česká jídla, nejmenší telefony (25. 11. 2026)
 
 - **Potraviny (481):** preclíky, cereální tyčinka, celozrnné krekry, oplatky, pudink, hamburger, vepřová žebra,
