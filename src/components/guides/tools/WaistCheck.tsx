@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { cx } from '@/lib/format'
 import { waistCategory, waistLimit, waistToHeight, type WaistCategory } from '@/lib/tools/waist-height'
 
-const INFO: Record<WaistCategory, { title: string; text: string; cls: string }> = {
+export const INFO: Record<WaistCategory, { title: string; text: string; cls: string }> = {
   low: {
     title: 'Pod 0,4',
     text: 'Pas je hodně štíhlý vzhledem k výšce. Pokud je to i nízká váha (BMI pod 18,5) nebo nechtěné hubnutí, poraďte se s lékařem.',

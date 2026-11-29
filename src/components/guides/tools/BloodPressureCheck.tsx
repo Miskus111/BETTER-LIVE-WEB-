@@ -18,7 +18,7 @@ function category(sys: number, dia: number): Cat {
   return 'ok'
 }
 
-const INFO: Record<Cat, { title: string; text: string; cls: string }> = {
+export const INFO: Record<Cat, { title: string; text: string; cls: string }> = {
   low: {
     title: 'Nízký tlak',
     text: 'Pod 90/60. U řady zdravých, štíhlých lidí je to normální. Pokud se ale točí hlava, máte mžitky, omdléváte nebo je tlak nově nízký, poraďte se s lékařem.',
