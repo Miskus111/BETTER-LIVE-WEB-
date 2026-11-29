@@ -66,6 +66,18 @@ test('search finds organs, nutrients, foods and pages', async ({ page }) => {
   await expect(page).toHaveURL(/\/doplnky\/kreatin/)
 })
 
+test('guide pages describe their myths as FAQ structured data', async ({ page }) => {
+  await page.goto('/jak-funguje-telo/hubnuti-a-energie')
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents()
+  const faq = ld
+    .map((x) => JSON.parse(x))
+    .flat()
+    .find((x) => x['@type'] === 'FAQPage')
+  expect(faq.mainEntity.length).toBeGreaterThan(0)
+  expect(faq.mainEntity[0].name).toMatch(/^Je pravda, že .+\?$/)
+  expect(faq.mainEntity[0].acceptedAnswer.text.length).toBeGreaterThan(20)
+})
+
 test('guides page: search, category filter and shareable URL', async ({ page }) => {
   await page.goto('/jak-funguje-telo')
   const box = page.getByTestId('guides-search')

@@ -16,6 +16,7 @@ import { GUIDE_TOOLS } from '@/components/guides/tools'
 import { EvidenceBadge } from '@/components/ui/EvidenceBadge'
 import { AppCta } from '@/components/home/AppCta'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { mythQuestion } from '@/lib/myth-question'
 import { SITE } from '@/lib/site'
 import { FOODS } from '@/data/foods'
 import { foodPicksForGuide } from '@/lib/foods/guides'
@@ -121,6 +122,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               { '@type': 'ListItem', position: 3, name: g.short, item: url },
             ],
           },
+          // the "Mýty" section as questions and answers, as the supplement pages already do
+          ...(g.myths.length
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: g.myths.map((m) => ({
+                    '@type': 'Question',
+                    name: mythQuestion(m.myth),
+                    acceptedAnswer: { '@type': 'Answer', text: m.fact },
+                  })),
+                },
+              ]
+            : []),
         ]}
       />
 
