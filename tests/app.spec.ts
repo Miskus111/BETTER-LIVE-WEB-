@@ -252,3 +252,17 @@ test("today: when data didn't load, it says so and the check-in can't overwrite 
   await expect(page.getByTestId('checkin-locked')).toBeVisible()
   await expect(page.getByTestId('checkin').getByRole('button', { name: 'Uložit' })).toBeDisabled()
 })
+
+test('weight: deleting an entry asks first', async ({ page }) => {
+  await page.goto('/preview/weight')
+  let asked = ''
+  page.once('dialog', (d) => {
+    asked = d.message()
+    return d.dismiss()
+  })
+  await page
+    .getByRole('button', { name: /^Smazat / })
+    .first()
+    .click()
+  expect(asked).toBe('Smazat tento záznam?')
+})

@@ -394,12 +394,14 @@ export function WeightTracker({
                           type="button"
                           aria-label={`${t('delete')} ${df(r.measured_at)}`}
                           className="text-subtle hover:text-fg rounded-lg p-2"
-                          onClick={() =>
+                          onClick={() => {
+                            // one tap used to delete the entry with no way back
+                            if (!window.confirm(t('confirmDelete'))) return
                             start(async () => {
                               await deleteMeasurement(r.id)
                               router.refresh()
                             })
-                          }
+                          }}
                         >
                           <Trash2 size={15} />
                         </button>

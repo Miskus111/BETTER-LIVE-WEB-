@@ -737,6 +737,7 @@
     "toRecords": "Personal records for every exercise"
   },
   "weight": {
+    "confirmDelete": "Delete this entry?",
     "title": "Weight & measurements",
     "back": "Body",
     "intro": "Log your weight, ideally in the morning after waking up. It swings 1–2 kg day to day with water and food, so we track the 7-day trend — that shows the real direction.",

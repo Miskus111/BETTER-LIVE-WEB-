@@ -737,6 +737,7 @@
     "toRecords": "Osobní rekordy u všech cviků"
   },
   "weight": {
+    "confirmDelete": "Smazat tento záznam?",
     "title": "Váha a míry",
     "back": "Tělo",
     "intro": "Zapisujte váhu, ideálně ráno po probuzení. Den ode dne kolísá o 1–2 kg kvůli vodě a jídlu, proto sledujeme 7denní trend — ten ukazuje skutečný vývoj.",
