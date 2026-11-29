@@ -11,6 +11,9 @@ import { cx } from '@/lib/format'
 type Sex = 'f' | 'm'
 type Extra = 'none' | 'pregnant' | 'breastfeeding'
 
+/** EFSA 2010 adequate intake and the ACSM sweat-loss limit; also listed in the physician review document. */
+export const WATER = { women: 2.0, men: 2.5, pregnant: 0.3, breastfeeding: 0.7, fromFood: 0.2, maxLossPct: 2 }
+
 const fmt = (l: number) => l.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })
 
 export function WaterCalculator() {
@@ -19,10 +22,17 @@ export function WaterCalculator() {
   const [before, setBefore] = useState('')
   const [after, setAfter] = useState('')
 
-  const base = sex === 'f' ? 2.0 : 2.5
-  const add = sex === 'f' ? (extra === 'pregnant' ? 0.3 : extra === 'breastfeeding' ? 0.7 : 0) : 0
+  const base = sex === 'f' ? WATER.women : WATER.men
+  const add =
+    sex === 'f'
+      ? extra === 'pregnant'
+        ? WATER.pregnant
+        : extra === 'breastfeeding'
+          ? WATER.breastfeeding
+          : 0
+      : 0
   const total = base + add
-  const drinks = total * 0.8
+  const drinks = total * (1 - WATER.fromFood)
 
   const b = Number(before.replace(',', '.'))
   const a = Number(after.replace(',', '.'))
@@ -134,13 +144,13 @@ export function WaterCalculator() {
           <p
             className={cx(
               'mt-3 rounded-lg border p-3 text-[14.5px]',
-              lossPct > 2 ? 'border-warn/40 bg-warn/[0.06]' : 'border-line',
+              lossPct > WATER.maxLossPct ? 'border-warn/40 bg-warn/[0.06]' : 'border-line',
             )}
             data-testid="water-sweat"
           >
             Vypotili jste asi <strong className="font-medium">{fmt(sweat)} l</strong> ({fmt(lossPct)} %
             hmotnosti) — tolik doplňte navíc.{' '}
-            {lossPct > 2
+            {lossPct > WATER.maxLossPct
               ? 'Ztráta nad 2 % už zhoršuje výkon: příště pijte i během tréninku.'
               : 'Ztráta pod 2 % hmotnosti je v pořádku.'}
           </p>

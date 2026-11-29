@@ -11,13 +11,16 @@ import { PORTIONS } from './protein-portions'
  * Portions use the site's USDA FoodData Central values per 100 g, passed in by the server wrapper
  * (ProteinCalculatorTool) so the food database stays out of the client bundle.
  */
+/** g per kg of body weight a day (EFSA; Morton 2018); also listed in the physician review document. */
+export const PROTEIN = { health: 0.83, muscle: 1.6, upper: 2.2 }
+
 export function ProteinCalculator({ proteinPer100g }: { proteinPer100g: Record<string, number> }) {
   const protein = (p: (typeof PORTIONS)[number]) =>
     Math.round(((proteinPer100g[p.food] ?? 0) * p.grams) / 100)
   const [kg, setKg] = useState(70)
   const [count, setCount] = useState<Record<string, number>>({ 'greek-yogurt': 1, chicken: 1, egg: 1 })
-  const health = Math.round(kg * 0.83)
-  const muscle = Math.round(kg * 1.6)
+  const health = Math.round(kg * PROTEIN.health)
+  const muscle = Math.round(kg * PROTEIN.muscle)
   const total = PORTIONS.reduce((s, p) => s + protein(p) * (count[p.food] ?? 0), 0)
   const pct = Math.min(100, (total / muscle) * 100)
 
