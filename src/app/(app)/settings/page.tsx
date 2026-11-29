@@ -9,13 +9,17 @@ import { LanguageSwitch } from '@/components/app/LanguageSwitch'
 import { signOut } from '@/app/(auth)/actions'
 import { deleteAccount, withdrawHealthConsent } from './actions'
 
-export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ delete?: string }> }) {
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ delete?: string; consent?: string }>
+}) {
   const { user, profile, supabase } = await requireAppUser()
   const plan = await getPlan(supabase, user.id)
   const free = isFreeMode()
   const t = await getTranslations('settings')
   const c = await getTranslations('common')
-  const { delete: del } = await searchParams
+  const { delete: del, consent } = await searchParams
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="display text-[44px]">{t('title')}</h1>
@@ -74,6 +78,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <button className="btn btn-ghost w-full justify-start !py-2 text-left !whitespace-normal">
               <ShieldOff size={15} className="shrink-0" aria-hidden /> {t('withdrawConsent')}
             </button>
+            {consent === 'error' && (
+              <p className="mt-2 text-[13px] text-[#ff9b9b]" role="alert">
+                {t('withdrawError')}
+              </p>
+            )}
           </form>
           <form action={deleteAccount} className="border-warn/25 rounded-xl border p-4">
             <p className="text-[14px]">{t('deleteConfirm')}</p>
