@@ -8,6 +8,8 @@
  *
  * Regenerate after any content change so the reviewer always signs off on what is live.
  */
+import { WATER } from '../src/components/guides/tools/WaterCalculator'
+import { PROTEIN } from '../src/components/guides/tools/ProteinCalculator'
 import { INFO as BP_INFO } from '../src/components/guides/tools/BloodPressureCheck'
 import { INFO as WAIST_INFO } from '../src/components/guides/tools/WaistCheck'
 import { DRINKS, HALF_LIVES } from '../src/components/guides/tools/CaffeineCalculator'
@@ -153,6 +155,25 @@ sections.push({
           text: 'Pásma: pod 0,4 · 0,4–0,49 bez zvýšeného rizika · 0,5–0,59 zvýšené · od 0,6 vysoké; poměr zaokrouhlený na 2 desetinná místa.',
         },
         ...Object.values(WAIST_INFO).map((i) => ({ bold: i.title + ':', text: i.text })),
+      ],
+    },
+    {
+      title: 'Pitný režim (EFSA 2010, ACSM 2007)',
+      items: [
+        {
+          text: `Voda celkem za den: ženy ${num(WATER.women)} l, muži ${num(WATER.men)} l; v těhotenství +${num(WATER.pregnant)} l, při kojení +${num(WATER.breastfeeding)} l; asi ${num(WATER.fromFood * 100)} % z jídla, zbytek vypít.`,
+        },
+        {
+          text: `Sport: rozdíl vážení před a po ≈ litry potu; ztráta nad ${num(WATER.maxLossPct)} % hmotnosti → „Ztráta nad 2 % už zhoršuje výkon: příště pijte i během tréninku.“`,
+        },
+      ],
+    },
+    {
+      title: 'Bílkoviny (EFSA; metaanalýza Morton 2018)',
+      items: [
+        {
+          text: `Zdraví dospělí ${num(PROTEIN.health)} g/kg denně; při posilování ~${num(PROTEIN.muscle)} g/kg (horní hranice odhadu ${num(PROTEIN.upper)} g/kg); při onemocnění ledvin poradit s lékařem.`,
+        },
       ],
     },
     {

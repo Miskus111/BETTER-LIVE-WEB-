@@ -4,7 +4,7 @@ Vygenerováno 2026-11-29 přímo z dat webu (`npm run review:doc`).
 
 **Jak kontrolovat:** U každé položky zaškrtněte, že je věcně správná a bezpečná pro laického čtenáře. Když ne, napište k ní krátkou poznámku. U doporučení je uvedená úroveň důkazů, kterou web čtenáři ukazuje (Prokázané / Pravděpodobné / Předběžné) — posuďte prosím i ji.
 
-Obsah: 60 průvodců, stránky potravin, 20 doplňků — 1233 položek ke kontrole.
+Obsah: 60 průvodců, stránky potravin, 20 doplňků — 1236 položek ke kontrole.
 
 ---
 
@@ -3216,6 +3216,15 @@ Web: /nastroje
 - [ ] **Bez zvýšeného rizika:** Pas je pod polovinou výšky. Tuk kolem orgánů nejspíš nezvyšuje riziko cukrovky ani nemocí srdce.
 - [ ] **Zvýšené riziko:** Pas je víc než polovina výšky: přibývá tuku kolem orgánů, který zvyšuje riziko cukrovky 2. typu a nemocí srdce. Pomůže pohyb, spánek a mírný kalorický deficit — pas reaguje často dřív než váha.
 - [ ] **Vysoké riziko:** Od 0,6 výš je riziko cukrovky a nemocí srdce výrazně vyšší. Stojí za to probrat to s praktickým lékařem — změří tlak, cukr a tuky v krvi a pomůže s plánem.
+
+**Pitný režim (EFSA 2010, ACSM 2007)**
+
+- [ ] Voda celkem za den: ženy 2 l, muži 2,5 l; v těhotenství +0,3 l, při kojení +0,7 l; asi 20 % z jídla, zbytek vypít.
+- [ ] Sport: rozdíl vážení před a po ≈ litry potu; ztráta nad 2 % hmotnosti → „Ztráta nad 2 % už zhoršuje výkon: příště pijte i během tréninku.“
+
+**Bílkoviny (EFSA; metaanalýza Morton 2018)**
+
+- [ ] Zdraví dospělí 0,83 g/kg denně; při posilování ~1,6 g/kg (horní hranice odhadu 2,2 g/kg); při onemocnění ledvin poradit s lékařem.
 
 **Kofein do spánku**
 
