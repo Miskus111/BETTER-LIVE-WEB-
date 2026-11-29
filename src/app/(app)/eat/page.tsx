@@ -1,6 +1,7 @@
 import { pragueDay } from '@/lib/dates'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { profileTargets } from '@/lib/eat/profile-targets'
 import { FoodDiary, mealNow, type LogRow } from '@/components/eat/FoodDiary'
@@ -16,7 +17,7 @@ export default async function EatPage({ searchParams }: { searchParams: Promise<
   const db = supabase as unknown as Db
   const t = await getTranslations('eat')
   const day = pragueDay(new Date())
-  const [{ data: prefs }, { data: goals }, { data: logs }] = await Promise.all([
+  const loaded = await Promise.all([
     db.from('preferences').select('training_days, work_pattern').eq('user_id', user.id).maybeSingle(),
     db.from('goals').select('goal').order('priority'),
     db
@@ -25,6 +26,9 @@ export default async function EatPage({ searchParams }: { searchParams: Promise<
       .eq('logged_on', day)
       .order('created_at'),
   ])
+  const [{ data: prefs }, { data: goals }, { data: logs }] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
   const rows = (logs ?? []) as LogRow[]
   const totals = rows.reduce(
     (s, r) => ({
@@ -50,6 +54,7 @@ export default async function EatPage({ searchParams }: { searchParams: Promise<
             {t('diary')} · {t('today')}
           </p>
           <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+          <LoadWarning failed={loadFailed} />
         </div>
         <Link href="/eat/explore" className="btn btn-ghost">
           {t('explore')}

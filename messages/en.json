@@ -5,6 +5,7 @@
     "tagline": "Live healthier, perform better"
   },
   "common": {
+    "loadError": "Not all of your data could be loaded — what you see may be incomplete. Please reload the page.",
     "continue": "Continue",
     "back": "Back",
     "save": "Save",
@@ -266,6 +267,7 @@
     "checkinSave": "Save",
     "checkinSaved": "Saved.",
     "checkinError": "Could not save.",
+    "checkinLocked": "The saved values didn't load. Saving is off so it can't overwrite today's entry — reload the page.",
     "f_sleep_hours": "Sleep",
     "f_sleep_quality": "Sleep quality",
     "f_steps": "Steps",

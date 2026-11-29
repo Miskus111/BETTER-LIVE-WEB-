@@ -5,6 +5,7 @@
     "tagline": "Žij zdravěji, podávej lepší výkon"
   },
   "common": {
+    "loadError": "Nepodařilo se načíst všechna data — co tu vidíte, nemusí být úplné. Obnovte prosím stránku.",
     "continue": "Pokračovat",
     "back": "Zpět",
     "save": "Uložit",
@@ -266,6 +267,7 @@
     "checkinSave": "Uložit",
     "checkinSaved": "Uloženo.",
     "checkinError": "Uložení se nepovedlo.",
+    "checkinLocked": "Uložené hodnoty se nenačetly. Ukládání je vypnuté, aby nepřepsalo dnešní záznam — obnovte stránku.",
     "f_sleep_hours": "Spánek",
     "f_sleep_quality": "Kvalita spánku",
     "f_steps": "Kroky",

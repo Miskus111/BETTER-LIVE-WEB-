@@ -5,6 +5,7 @@ import { Activity, Apple, Bed, Bot, Dumbbell, FlaskConical, Gauge, Pill, Scale }
 import { requireAppUser } from '@/lib/auth'
 import { profileTargets } from '@/lib/eat/profile-targets'
 import { CheckIn } from '@/components/today/CheckIn'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { cx } from '@/lib/format'
 import { trendChange, withTrend } from '@/lib/body/weight'
 
@@ -26,7 +27,7 @@ export default async function TodayPage() {
   const weekStart = pragueMidnight(pragueMonday(today))
   const dayStart = pragueMidnight(today)
 
-  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw] = await Promise.all([
+  const loaded = await Promise.all([
     db
       .from('workouts')
       .select('name, started_at')
@@ -61,6 +62,9 @@ export default async function TodayPage() {
       .gte('measured_at', iso(new Date(now.getTime() - 60 * 864e5)))
       .order('measured_at'),
   ])
+  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
 
   const workouts = (w.data ?? []) as { name: string; started_at: string }[]
   const kcal = Math.round((food.data ?? []).reduce((a: number, r: { kcal: number }) => a + Number(r.kcal), 0))
@@ -188,6 +192,7 @@ export default async function TodayPage() {
       <h1 className="display mt-2 text-[44px] md:text-[56px]">
         {t('greeting', { name: profile?.display_name ?? '' })}
       </h1>
+      <LoadWarning failed={loadFailed} />
 
       <section className="card mt-6 flex gap-4 p-5" aria-label={t('coach')}>
         <Bot size={22} className="text-cyan shrink-0" aria-hidden />
@@ -232,6 +237,7 @@ export default async function TodayPage() {
       <div className="mt-6">
         <CheckIn
           date={today}
+          locked={loadFailed}
           initial={{
             sleep_hours: sl?.duration_min ? Math.round((sl.duration_min / 60) * 10) / 10 : null,
             sleep_quality: sl?.quality ?? null,

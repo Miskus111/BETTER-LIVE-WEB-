@@ -243,3 +243,12 @@ test('supplements: when the data could not be loaded, it says the warnings may b
   await page.goto('/preview/stack')
   await expect(page.getByTestId('stack-load-error')).toHaveCount(0)
 })
+
+test("today: when data didn't load, it says so and the check-in can't overwrite the day with blanks", async ({
+  page,
+}) => {
+  await page.goto('/preview/checkin-load-error')
+  await expect(page.getByTestId('load-warning')).toBeVisible()
+  await expect(page.getByTestId('checkin-locked')).toBeVisible()
+  await expect(page.getByTestId('checkin').getByRole('button', { name: 'Uložit' })).toBeDisabled()
+})

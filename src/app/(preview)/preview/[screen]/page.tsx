@@ -17,6 +17,8 @@ import { PainFlow } from '@/components/mobility/PainFlow'
 import { PainMap } from '@/components/mobility/PainMap'
 import { RoutinePlayer } from '@/components/mobility/RoutinePlayer'
 import { StackTracker } from '@/components/supplements/StackTracker'
+import { CheckIn } from '@/components/today/CheckIn'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { FoodDiary } from '@/components/eat/FoodDiary'
 import { TargetsCard } from '@/components/eat/TargetsCard'
 import { SportForm } from '@/components/train/SportForm'
@@ -38,6 +40,13 @@ export default async function Preview({
   // same ?add=<food id> deep link as /eat, so the prefilled diary can be tested without a login
   const addFood = foodById((await searchParams).add ?? '')
   switch (screen) {
+    case 'checkin-load-error':
+      return (
+        <div>
+          <LoadWarning failed />
+          <CheckIn date={dayDaysAgo(0)} initial={{}} locked />
+        </div>
+      )
     case 'train':
       return <TrainHome finished={false} base="/preview" />
     case 'session':
