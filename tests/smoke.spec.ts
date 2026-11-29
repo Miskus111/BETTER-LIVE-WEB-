@@ -786,3 +786,30 @@ test('keyboard: Escape closes the mobile menu and returns focus to its button', 
   await expect(page.locator('#mobile-menu')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Otevřít menu' })).toBeFocused()
 })
+
+test('sign-in with an unconfirmed e-mail explains it and offers to send the e-mail again', async ({
+  page,
+}) => {
+  await page.goto('/login')
+  test.skip(!(await page.getByTestId('forgot-password').isVisible()), 'Supabase not configured')
+  // answered here, never by the real project
+  await page.route('**/auth/v1/token**', (route) =>
+    route.fulfill({
+      status: 400,
+      contentType: 'application/json',
+      body: JSON.stringify({ code: 400, error_code: 'email_not_confirmed', msg: 'Email not confirmed' }),
+    }),
+  )
+  let resends = 0
+  await page.route('**/auth/v1/resend**', (route) => {
+    resends++
+    return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
+  })
+  await page.locator('input[type="email"]').fill('unconfirmed@example.test')
+  await page.locator('input[type="password"]').fill('correct-horse-battery')
+  await page.getByRole('button', { name: /^(Přihlásit se|Sign in)$/ }).click()
+  await expect(page.getByRole('status')).toContainText(/není potvrzený|not confirmed/)
+  await page.getByTestId('resend').click()
+  await expect(page.getByTestId('resend')).toBeDisabled()
+  expect(resends).toBe(1)
+})
