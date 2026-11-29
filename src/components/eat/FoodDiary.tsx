@@ -8,7 +8,7 @@ import { FOODS, foodById } from '@/data/foods'
 import { matchesText } from '@/lib/foods/query'
 import { NUTRIENTS } from '@/data/nutrients'
 import type { NutrientId } from '@/data/types'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { useSafeTransition } from '@/lib/useSafeTransition'
 import { cx } from '@/lib/format'
 
@@ -76,7 +76,7 @@ export function FoodDiary({
       const g = grams.trim() ? Number(grams.replace(',', '.')) : f.portion.grams
       if (!(g > 0)) return
       const k = g / 100
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error: err } = await db.from('food_logs').insert({
         client_id: crypto.randomUUID(),
         logged_on: day,
@@ -101,7 +101,7 @@ export function FoodDiary({
 
   const remove = (id: string) =>
     start(async () => {
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error: err } = await db.from('food_logs').delete().eq('id', id)
       if (err) {
         console.error('[eat] delete failed', err.message)
