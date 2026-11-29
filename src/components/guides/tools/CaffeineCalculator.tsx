@@ -5,7 +5,7 @@ import { Plus, X } from 'lucide-react'
 import { cx } from '@/lib/format'
 
 /** Typical caffeine per serving — EFSA (2015) "Caffeine: EFSA explains risk assessment". */
-const DRINKS = [
+export const DRINKS = [
   { id: 'espresso', label: 'Espresso', serving: '60 ml', mg: 80 },
   { id: 'filter', label: 'Překapávaná káva', serving: '200 ml', mg: 90 },
   { id: 'energy', label: 'Energetický nápoj', serving: '250 ml', mg: 80 },
@@ -15,7 +15,7 @@ const DRINKS = [
 type DrinkId = (typeof DRINKS)[number]['id']
 const BY_ID = Object.fromEntries(DRINKS.map((d) => [d.id, d])) as Record<DrinkId, (typeof DRINKS)[number]>
 
-const HALF_LIVES = [
+export const HALF_LIVES = [
   { h: 3, label: 'rychle' },
   { h: 5, label: 'průměr' },
   { h: 7, label: 'pomalu' },

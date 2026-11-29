@@ -7,7 +7,7 @@ import { cx } from '@/lib/format'
  * WHO safe listening: 80 dB for up to 40 h a week; 90 dB only 4 h. Equal-energy rule —
  * every +3 dB halves the safe time (40 h · 0.5^((dB − 80) / 3) reproduces both WHO numbers).
  */
-const PRESETS = [
+export const PRESETS = [
   { db: 60, label: 'Běžný rozhovor' },
   { db: 80, label: 'Hlasitá hudba v pokoji' },
   { db: 85, label: 'Hustý provoz' },
@@ -16,7 +16,7 @@ const PRESETS = [
   { db: 105, label: 'Koncert, klub' },
 ]
 
-const safeHoursPerWeek = (db: number) => (db <= 80 ? 40 : 40 * Math.pow(0.5, (db - 80) / 3))
+export const safeHoursPerWeek = (db: number) => (db <= 80 ? 40 : 40 * Math.pow(0.5, (db - 80) / 3))
 
 function fmtDuration(h: number) {
   if (h >= 40) return '40 h a víc'

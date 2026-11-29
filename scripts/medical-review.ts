@@ -8,6 +8,10 @@
  *
  * Regenerate after any content change so the reviewer always signs off on what is live.
  */
+import { INFO as BP_INFO } from '../src/components/guides/tools/BloodPressureCheck'
+import { INFO as WAIST_INFO } from '../src/components/guides/tools/WaistCheck'
+import { DRINKS, HALF_LIVES } from '../src/components/guides/tools/CaffeineCalculator'
+import { PRESETS, safeHoursPerWeek } from '../src/components/guides/tools/SafeListening'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import {
   AlignmentType,
@@ -124,6 +128,52 @@ sections.push({
       items: FOODS.filter((f) => notRecommendedReason(f)).map((f) => ({
         text: `${f.name} — ${notRecommendedReason(f)}`,
       })),
+    },
+  ],
+})
+
+// calculators: the thresholds and the advice texts readers see
+sections.push({
+  title: 'Kalkulačky: prahy a texty, které čtenář uvidí',
+  url: '/nastroje',
+  blocks: [
+    {
+      title: 'Krevní tlak (ESC 2024; rozhoduje vyšší z obou čísel)',
+      items: [
+        {
+          text: 'Pásma: pod 90/60 nízký · pod 120/70 nezvýšený · 120–139 / 70–89 zvýšený · od 140/90 hypertenze · od 180/110 velmi vysoký.',
+        },
+        ...Object.values(BP_INFO).map((i) => ({ bold: i.title + ':', text: i.text })),
+      ],
+    },
+    {
+      title: 'Poměr pasu k výšce (NICE NG246, dospělí s BMI pod 35)',
+      items: [
+        {
+          text: 'Pásma: pod 0,4 · 0,4–0,49 bez zvýšeného rizika · 0,5–0,59 zvýšené · od 0,6 vysoké; poměr zaokrouhlený na 2 desetinná místa.',
+        },
+        ...Object.values(WAIST_INFO).map((i) => ({ bold: i.title + ':', text: i.text })),
+      ],
+    },
+    {
+      title: 'Kofein do spánku',
+      items: [
+        {
+          text: `Kofein v nápojích: ${DRINKS.map((d) => `${d.label} ${d.serving} = ${d.mg} mg`).join('; ')}.`,
+        },
+        { text: `Poločas rozpadu na výběr: ${HALF_LIVES.map((h) => `${h.h} h (${h.label})`).join(', ')}.` },
+      ],
+    },
+    {
+      title: 'Bezpečný poslech (WHO)',
+      items: [
+        {
+          text: 'Pravidlo WHO: 80 dB je bezpečných 40 hodin týdně, každé 3 dB navíc čas zkracují na polovinu. Do 80 dB kalkulačka ukazuje „bez limitu“.',
+        },
+        ...PRESETS.map((p) => ({
+          text: `${p.label}: ${p.db} dB → ${p.db <= 80 ? 'bez limitu' : `${num(Math.round(safeHoursPerWeek(p.db) * 10) / 10)} h týdně`}`,
+        })),
+      ],
     },
   ],
 })

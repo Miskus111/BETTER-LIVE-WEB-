@@ -1,10 +1,10 @@
 # Odborná kontrola zdravotního obsahu — BLWB
 
-Vygenerováno 2026-11-25 přímo z dat webu (`npm run review:doc`).
+Vygenerováno 2026-11-29 přímo z dat webu (`npm run review:doc`).
 
 **Jak kontrolovat:** U každé položky zaškrtněte, že je věcně správná a bezpečná pro laického čtenáře. Když ne, napište k ní krátkou poznámku. U doporučení je uvedená úroveň důkazů, kterou web čtenáři ukazuje (Prokázané / Pravděpodobné / Předběžné) — posuďte prosím i ji.
 
-Obsah: 60 průvodců, stránky potravin, 20 doplňků — 1213 položek ke kontrole.
+Obsah: 60 průvodců, stránky potravin, 20 doplňků — 1233 položek ke kontrole.
 
 ---
 
@@ -3189,6 +3189,48 @@ Web: /food/…
 - [ ] Vánočka — cukr
 - [ ] Buchty s povidly — cukr
 - [ ] Brynzové halušky se slaninou — sůl a nasycené tuky
+
+Poznámky lékaře:
+
+&nbsp;
+
+---
+
+## 62. Kalkulačky: prahy a texty, které čtenář uvidí
+
+Web: /nastroje
+
+**Krevní tlak (ESC 2024; rozhoduje vyšší z obou čísel)**
+
+- [ ] Pásma: pod 90/60 nízký · pod 120/70 nezvýšený · 120–139 / 70–89 zvýšený · od 140/90 hypertenze · od 180/110 velmi vysoký.
+- [ ] **Nízký tlak:** Pod 90/60. U řady zdravých, štíhlých lidí je to normální. Pokud se ale točí hlava, máte mžitky, omdléváte nebo je tlak nově nízký, poraďte se s lékařem.
+- [ ] **Nezvýšený tlak:** Pod 120/70 (a nad 90/60). Stačí si tlak občas zkontrolovat — a držet zdravé návyky.
+- [ ] **Zvýšený tlak:** Mezi 120–139 / 70–89. Ještě to není nemoc, ale signál: pohyb, méně soli a alkoholu a nekouření tlak měřitelně sníží. Měřte pravidelně a řekněte o tom lékaři při prohlídce.
+- [ ] **Hypertenze (vysoký tlak):** Od 140/90. Pokud to potvrdí opakovaná měření, objednejte se k praktickému lékaři — vysoký tlak se dobře léčí a léčba výrazně snižuje riziko infarktu a mrtvice.
+- [ ] **Velmi vysoký tlak:** Od 180/110. Změřte znovu po pár minutách v klidu. Pokud zůstává takto vysoký, kontaktujte lékaře ještě dnes. Při bolesti na hrudi, dušnosti, poruše řeči, vidění nebo hybnosti volejte 155.
+
+**Poměr pasu k výšce (NICE NG246, dospělí s BMI pod 35)**
+
+- [ ] Pásma: pod 0,4 · 0,4–0,49 bez zvýšeného rizika · 0,5–0,59 zvýšené · od 0,6 vysoké; poměr zaokrouhlený na 2 desetinná místa.
+- [ ] **Pod 0,4:** Pas je hodně štíhlý vzhledem k výšce. Pokud je to i nízká váha (BMI pod 18,5) nebo nechtěné hubnutí, poraďte se s lékařem.
+- [ ] **Bez zvýšeného rizika:** Pas je pod polovinou výšky. Tuk kolem orgánů nejspíš nezvyšuje riziko cukrovky ani nemocí srdce.
+- [ ] **Zvýšené riziko:** Pas je víc než polovina výšky: přibývá tuku kolem orgánů, který zvyšuje riziko cukrovky 2. typu a nemocí srdce. Pomůže pohyb, spánek a mírný kalorický deficit — pas reaguje často dřív než váha.
+- [ ] **Vysoké riziko:** Od 0,6 výš je riziko cukrovky a nemocí srdce výrazně vyšší. Stojí za to probrat to s praktickým lékařem — změří tlak, cukr a tuky v krvi a pomůže s plánem.
+
+**Kofein do spánku**
+
+- [ ] Kofein v nápojích: Espresso 60 ml = 80 mg; Překapávaná káva 200 ml = 90 mg; Energetický nápoj 250 ml = 80 mg; Černý čaj 220 ml = 50 mg; Cola 355 ml = 40 mg.
+- [ ] Poločas rozpadu na výběr: 3 h (rychle), 5 h (průměr), 7 h (pomalu).
+
+**Bezpečný poslech (WHO)**
+
+- [ ] Pravidlo WHO: 80 dB je bezpečných 40 hodin týdně, každé 3 dB navíc čas zkracují na polovinu. Do 80 dB kalkulačka ukazuje „bez limitu“.
+- [ ] Běžný rozhovor: 60 dB → bez limitu
+- [ ] Hlasitá hudba v pokoji: 80 dB → bez limitu
+- [ ] Hustý provoz: 85 dB → 12,6 h týdně
+- [ ] Sluchátka v MHD, nahlas: 94 dB → 1,6 h týdně
+- [ ] Sluchátka na maximum: 100 dB → 0,4 h týdně
+- [ ] Koncert, klub: 105 dB → 0,1 h týdně
 
 Poznámky lékaře:
 
