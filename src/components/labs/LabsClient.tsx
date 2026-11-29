@@ -1,4 +1,5 @@
 'use client'
+import { parseLabValue } from '@/lib/labs/value'
 
 import { localDay } from '@/lib/dates'
 
@@ -155,7 +156,10 @@ export function LabsClient({
       if (!d) return d
       const rows = d.rows.slice()
       const r = { ...rows[i], ...patch }
-      r.flag = r.marker ? flagFor(MARKER_BY_KEY[r.marker] ?? null, r.value, r.ref_low, r.ref_high) : null
+      r.flag =
+        r.marker && Number.isFinite(r.value)
+          ? flagFor(MARKER_BY_KEY[r.marker] ?? null, r.value, r.ref_low, r.ref_high)
+          : null
       rows[i] = r
       return { ...d, rows }
     })
@@ -163,7 +167,13 @@ export function LabsClient({
   const confirm = () =>
     start(async () => {
       if (!draft) return
-      const rows = draft.rows.filter((r) => r.include && r.marker && Number.isFinite(r.value))
+      // an included row with an emptied or mistyped value is never dropped silently (or saved as 0)
+      const broken = draft.rows.find((r) => r.include && r.marker && !Number.isFinite(r.value))
+      if (broken) {
+        setError(t('valueInvalid', { marker: label(broken.marker!) }))
+        return
+      }
+      const rows = draft.rows.filter((r) => r.include && r.marker)
       const res = await saveLabReport({
         kind: draft.kind,
         taken_on: draft.taken_on,
@@ -449,7 +459,8 @@ export function LabsClient({
                           aria-label={t('value')}
                           inputMode="decimal"
                           defaultValue={String(r.value)}
-                          onChange={(e) => updateRow(i, { value: Number(e.target.value.replace(',', '.')) })}
+                          aria-invalid={(r.include && !Number.isFinite(r.value)) || undefined}
+                          onChange={(e) => updateRow(i, { value: parseLabValue(e.target.value) })}
                           className="field !px-2 !py-1 text-center"
                         />
                       </td>

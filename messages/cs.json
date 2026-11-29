@@ -612,6 +612,7 @@
     "labName": "Laboratoř",
     "marker": "Ukazatel",
     "value": "Hodnota",
+    "valueInvalid": "Zkontrolujte hodnotu: {marker}. Opravte ji, nebo řádek odškrtněte.",
     "unit": "Jednotka",
     "ref": "Referenční rozmezí",
     "include": "Uložit tento řádek",
