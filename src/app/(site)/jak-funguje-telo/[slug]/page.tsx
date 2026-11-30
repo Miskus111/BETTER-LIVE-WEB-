@@ -22,7 +22,7 @@ import { FOODS } from '@/data/foods'
 import { foodPicksForGuide } from '@/lib/foods/guides'
 import { portionText } from '@/lib/foods/query'
 import { fmtAmount } from '@/lib/nutrition'
-import { PUBLISHED, modifiedAfter } from '@/data/published'
+import { GUIDE_CHANGED, PUBLISHED, modifiedAfter } from '@/data/published'
 
 const UPDATED = '2026-11-21' // related guides, article dates
 /** guides with a food list: recalculated from the corrected food data (folate in broccoli, new foods) */
@@ -79,7 +79,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // one concrete, best-supported step to take this week
   const Tool = GUIDE_TOOLS[g.slug]
   const picks = foodPicksForGuide(g.slug, FOODS)
-  const updated = picks ? PICKS_UPDATED : UPDATED
+  const updated = GUIDE_CHANGED[g.slug] ?? (picks ? PICKS_UPDATED : UPDATED)
   // sections in page order; optional ones only when the guide has them
   const toc = [
     ...(Tool ? [{ id: 'try', label: 'Vyzkoušejte si' }] : []),

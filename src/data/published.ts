@@ -92,5 +92,10 @@ export const PUBLISHED: Record<string, string> = {
 }
 
 /** dateModified can't be earlier than datePublished. */
+/** Guides changed in substance after their group's date (a new calculator, a rewritten section). */
+export const GUIDE_CHANGED: Record<string, string> = {
+  'bmi-a-pas': '2026-11-29', // waist-to-height calculator
+}
+
 export const modifiedAfter = (published: string | undefined, updated: string) =>
   published && published > updated ? published : updated
