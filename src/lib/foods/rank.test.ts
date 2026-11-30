@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FOODS } from '@/data/foods'
-import { matchesText } from './query'
+import { EMPTY_QUERY, matchesText, queryFoods } from './query'
 import { foodScore } from './rank'
 
 /** the diary's order (without profile conflicts): best name match first, dry staples after ready-to-eat */
@@ -10,6 +10,15 @@ const top = (q: string) =>
       (a, b) => foodScore(b, q) - foodScore(a, q) || Number(a.state === 'dry') - Number(b.state === 'dry'),
     )
     .slice(0, 8)
+
+describe('food guide search order', () => {
+  it('ranks by the name when no other sort is chosen', () => {
+    const r = (q: string) => queryFoods(FOODS, { ...EMPTY_QUERY, q })
+    expect(r('pórek')[0].name).toMatch(/^Pórek/)
+    expect(r('mléko')[0].name).toMatch(/^Mléko/)
+    expect(r('sýr')[0].name).toMatch(/sýr/i)
+  })
+})
 
 describe('diary food ranking', () => {
   it('foods named like the query come before ones that only share a group or preparation', () => {

@@ -2,6 +2,7 @@ import { NUTRIENTS } from '@/data/nutrients'
 import type { Food, NutrientId } from '@/data/types'
 import { fixTypos, norm, stemSet, stems, wordVocabulary } from '@/lib/guide-search'
 import { foodAliases } from './aliases'
+import { foodScore } from './rank'
 import { amountOf, isSource, notRecommendedReason, pinchSized } from '@/lib/nutrition'
 
 /** Sortable measures: energy, macros and every nutrient with an amount per 100 g. */
@@ -111,8 +112,13 @@ export function queryFoods(foods: Food[], q: FoodQuery): Food[] {
       (!q.without || !f.allergens.includes(q.without)) &&
       (!q.highIn || isSource(f, q.highIn)),
   )
-  // default order: curated everyday foods first, then the dataset order (by category)
-  if (!q.sort) return [...out].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+  // default order: with a search, foods named like it first ("pórek" → leek, not pork via its English name);
+  // then curated everyday foods, then the dataset order (by category)
+  if (!q.sort)
+    return [...out].sort(
+      (a, b) =>
+        (q.q ? foodScore(b, q.q) - foodScore(a, q.q) : 0) || Number(!!b.featured) - Number(!!a.featured),
+    )
   const sort = q.sort
   const val = (f: Food) => {
     const v = measureOf(f, sort)
