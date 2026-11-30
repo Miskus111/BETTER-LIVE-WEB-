@@ -5,6 +5,8 @@ export interface ToolInfo {
   text: string
   basis: string
   icon: 'coffee' | 'headphones' | 'beef' | 'heart' | 'droplet' | 'ruler'
+  /** other words people search with (Czech endings the stemmer misses, everyday names) */
+  keywords?: string
 }
 
 export const TOOLS: ToolInfo[] = [
@@ -48,6 +50,7 @@ export const TOOLS: ToolInfo[] = [
     title: 'Je váš pas pod polovinou výšky',
     text: 'Pas a výška stačí — poměr ukáže riziko tuku kolem orgánů lépe než BMI.',
     basis: 'NICE NG246 (2025)',
+    keywords: 'pas obvod pasu poměr pasu k výšce výška výšky výšce břicho tuk na břiše waist',
     icon: 'ruler',
   },
 ]

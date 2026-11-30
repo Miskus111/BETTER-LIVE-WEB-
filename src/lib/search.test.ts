@@ -9,6 +9,10 @@ describe('site search', () => {
     expect(search('krevní tlak').some((r) => r.kind === 'Kalkulačka')).toBe(true)
     expect(search('adenosin').some((r) => r.kind === 'Pojem')).toBe(true)
   })
+  it('finds the waist calculator and the myths quiz by everyday words', () => {
+    for (const q of ['pas', 'obvod pasu', 'pas k výšce']) expect(search(q)[0]?.id, q).toBe('tool-bmi-a-pas')
+    expect(search('mýty')[0]?.id).toBe('kviz')
+  })
   it('ignores one-letter words in guide search', () => {
     const withD = searchGuides(BODY_GUIDES, 'kofein d')
     expect(withD[0]?.slug).toBe(searchGuides(BODY_GUIDES, 'kofein')[0]?.slug)
