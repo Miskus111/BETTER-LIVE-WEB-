@@ -17,6 +17,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/science' },
   },
   '/science',
+  { ownImage: true },
 )
 
 export default function SciencePage() {
