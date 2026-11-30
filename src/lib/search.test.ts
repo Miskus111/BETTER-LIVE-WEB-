@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { search } from './search'
+import { search, SEARCH_INDEX } from './search'
 import { thresholdOf } from './nutrition'
 import { searchGuides } from './guide-search'
 import { BODY_GUIDES } from '@/data/body-guides'
@@ -12,6 +12,12 @@ describe('site search', () => {
   it('finds the waist calculator and the myths quiz by everyday words', () => {
     for (const q of ['pas', 'obvod pasu', 'pas k výšce']) expect(search(q)[0]?.id, q).toBe('tool-bmi-a-pas')
     expect(search('mýty')[0]?.id).toBe('kviz')
+  })
+  it('finds everything by its own name: each page, food, supplement, term and calculator is in the top five', () => {
+    const missed = SEARCH_INDEX.filter(
+      (item) => !search(item.title, 5).some((r) => r.id === item.id && r.kind === item.kind),
+    )
+    expect(missed.map((i) => `${i.kind}: ${i.title}`)).toEqual([])
   })
   it('ignores one-letter words in guide search', () => {
     const withD = searchGuides(BODY_GUIDES, 'kofein d')
