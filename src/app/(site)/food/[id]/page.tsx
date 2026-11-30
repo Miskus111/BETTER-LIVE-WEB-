@@ -6,6 +6,7 @@ import { FOOD_BY_ID, FOODS } from '@/data/foods'
 import { FOOD_DETAILS } from '@/data/food-details'
 import { STATE_CS } from '@/lib/foods/categories'
 import { rawCookedPair, variantsOf } from '@/lib/foods/variants'
+import { similarFoods } from '@/lib/foods/similar'
 import { shopLinksForFood } from '@/lib/foods/shop'
 import { affiliateUrl } from '@/data/affiliate'
 import { RETAILERS } from '@/data/retailers'
@@ -52,6 +53,7 @@ export default async function FoodPage({ params }: Params) {
   const next = FOODS[(i + 1) % FOODS.length]
   const variants = variantsOf(food, FOODS)
   const pair = rawCookedPair(food, FOODS)
+  const similar = similarFoods(food, FOODS)
   const shop = shopLinksForFood(food)
   const p = details.provenance
   const limits = upperLimitHits(details.nutrients, food.portion.grams)
@@ -135,6 +137,23 @@ export default async function FoodPage({ params }: Params) {
                   {FOOD_BY_ID[x.id]?.name ?? x.id}
                 </Link>
                 <span className="text-subtle font-mono">{x.grams} g</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {similar.length > 0 && (
+        <section className="mt-6" aria-labelledby="similar" data-testid="similar-foods">
+          <h2 id="similar" className="eyebrow">
+            Podobné potraviny
+          </h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {similar.map((f) => (
+              <li key={f.id}>
+                <Link href={`/food/${f.id}`} className="chip">
+                  {f.name}
+                </Link>
               </li>
             ))}
           </ul>
