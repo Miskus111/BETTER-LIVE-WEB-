@@ -16,9 +16,10 @@ export default async function MobilityPage() {
   const { data } = await (supabase as unknown as Db)
     .from('pain_reports')
     .select('region, score, reported_at, red_flags')
-    .order('reported_at')
+    // the newest 500 (ascending + limit would keep the oldest), put back in date order
+    .order('reported_at', { ascending: false })
     .limit(500)
-  const reports = (data ?? []) as { region: Region; score: number; reported_at: string }[]
+  const reports = ((data ?? []) as { region: Region; score: number; reported_at: string }[]).slice().reverse()
   const latest: Partial<Record<Region, number>> = {}
   for (const r of reports) latest[r.region] = r.score
 
