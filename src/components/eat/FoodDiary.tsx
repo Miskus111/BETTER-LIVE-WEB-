@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { FOODS, foodById } from '@/data/foods'
 import { matchesText } from '@/lib/foods/query'
+import { foodScore } from '@/lib/foods/rank'
 import { NUTRIENTS } from '@/data/nutrients'
 import type { NutrientId } from '@/data/types'
 import { supabaseClient } from '@/lib/supabase/lazy'
@@ -64,8 +65,12 @@ export function FoodDiary({
   const results = useMemo(
     () =>
       FOODS.filter((f) => matchesText(f, q))
-        // dry rice, pasta and pulses are rarely eaten as such: ready-to-eat versions first
-        .sort((a, b) => Number(a.state === 'dry') - Number(b.state === 'dry'))
+        // foods named like the query first ("mléko" → milk, not eggs from the "Mléko, sýry a vejce" group);
+        // dry rice, pasta and pulses are rarely eaten as such: ready-to-eat versions after
+        .sort(
+          (a, b) =>
+            foodScore(b, q) - foodScore(a, q) || Number(a.state === 'dry') - Number(b.state === 'dry'),
+        )
         .slice(0, 8),
     [q],
   )
