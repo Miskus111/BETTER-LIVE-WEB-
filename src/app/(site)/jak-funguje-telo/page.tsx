@@ -19,6 +19,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/jak-funguje-telo' },
   },
   '/jak-funguje-telo',
+  { ownImage: true },
 )
 
 export default function BodyGuidesHub() {

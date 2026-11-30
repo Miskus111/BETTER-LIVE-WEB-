@@ -17,6 +17,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/looksmaxing' },
   },
   '/looksmaxing',
+  { ownImage: true },
 )
 
 export default function LooksmaxingPage() {

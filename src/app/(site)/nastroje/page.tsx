@@ -14,6 +14,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/nastroje' },
   },
   '/nastroje',
+  { ownImage: true },
 )
 
 export default function ToolsPage() {

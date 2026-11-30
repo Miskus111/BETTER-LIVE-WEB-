@@ -12,6 +12,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/potraviny' },
   },
   '/potraviny',
+  { ownImage: true },
 )
 
 /** The full food explorer on its own page, so the homepage doesn't carry all foods in its HTML and JavaScript. */

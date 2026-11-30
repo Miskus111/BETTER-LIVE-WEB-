@@ -11,6 +11,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/doplnky' },
   },
   '/doplnky',
+  { ownImage: true },
 )
 
 export default function SupplementsPage() {

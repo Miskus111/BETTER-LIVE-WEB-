@@ -444,6 +444,13 @@ test('shared links show the page, not the homepage (og:title and og:image per pa
     expect(title.startsWith(og!), path).toBe(true)
     expect(await page.locator('meta[property="og:image"]').count(), path).toBeGreaterThan(0)
   }
+  // the main sections have their own preview card
+  for (const path of ['/potraviny', '/nastroje', '/doplnky', '/looksmaxing', '/jak-funguje-telo']) {
+    await page.goto(path)
+    expect(await page.locator('meta[property="og:image"]').first().getAttribute('content'), path).toContain(
+      `${path}/opengraph-image`,
+    )
+  }
   // a page with its own preview image keeps it
   await page.goto('/jak-funguje-telo/kviz')
   expect(await page.locator('meta[property="og:image"]').first().getAttribute('content')).toContain(
