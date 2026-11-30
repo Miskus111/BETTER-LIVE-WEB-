@@ -17,6 +17,7 @@ import { EvidenceBadge } from '@/components/ui/EvidenceBadge'
 import { AppCta } from '@/components/home/AppCta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { mythQuestion } from '@/lib/myth-question'
+import { GLOSSARY } from '@/data/glossary'
 import { SITE } from '@/lib/site'
 import { FOODS } from '@/data/foods'
 import { foodPicksForGuide } from '@/lib/foods/guides'
@@ -78,6 +79,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const seen = new Set<string>()
   // one concrete, best-supported step to take this week
   const Tool = GUIDE_TOOLS[g.slug]
+  // glossary terms explained in more depth by this guide: link them back to their definitions
+  const terms = GLOSSARY.filter((t) => t.guide === g.slug)
   const picks = foodPicksForGuide(g.slug, FOODS)
   const updated = GUIDE_CHANGED[g.slug] ?? (picks ? PICKS_UPDATED : UPDATED)
   // sections in page order; optional ones only when the guide has them
@@ -355,6 +358,21 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {g.related.map((r) => (
               <Link key={r.href} href={r.href} className="chip">
                 {r.label}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {terms.length > 0 && (
+        <section className="mt-12" aria-labelledby="terms" data-testid="guide-terms">
+          <h2 id="terms" className="eyebrow mb-3">
+            Pojmy ve slovníku
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {terms.map((t) => (
+              <Link key={t.id} href={`/jak-funguje-telo/slovnik#${t.id}`} className="chip">
+                {t.term}
               </Link>
             ))}
           </div>
