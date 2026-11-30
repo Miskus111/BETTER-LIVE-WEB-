@@ -257,7 +257,7 @@
     "protein": "bílkovin",
     "none": "bez bolesti",
     "labsOut": "{n} mimo rozmezí",
-    "tipLabs": "Máte {n} laboratorní hodnoty mimo referenční rozmezí. Podívejte se na ně v Laboratoři a případně je proberte s lékařem.",
+    "tipLabs": "Máte {n, plural, one {# laboratorní hodnotu} few {# laboratorní hodnoty} other {# laboratorních hodnot}} mimo referenční rozmezí. Podívejte se na ně v Laboratoři a případně je proberte s lékařem.",
     "tipSleep": "V noci jste spali méně než 6 hodin. Dnes zvolte lehčí trénink a zkuste jít spát dřív – spánek je základ regenerace.",
     "tipProtein": "Do denního cíle bílkovin vám chybí ještě asi {left} g. Přidejte je do večeře nebo svačiny.",
     "tipTrain": "Tento týden máte za sebou {done} z {plan} plánovaných tréninků.",
@@ -700,7 +700,7 @@
     "title": "Vzhled",
     "intro": "Šest návyků, které na vzhled prokazatelně působí. Odškrtávejte je každý den – víc než jakýkoli „hack“ rozhoduje pravidelnost.",
     "progress": "Dnes {done} z {total}",
-    "streak": "série {n} dní",
+    "streak": "série {n, plural, one {# den} few {# dny} other {# dní}}",
     "evidence": "důkazy",
     "readMore": "Proč to funguje a jaké trendy jsou mýtus",
     "safety": "Bez mewingu, bone-smashingu, extrémního hubnutí nebo solárií. Pokud vás vzhled trápí natolik, že to ovlivňuje váš den, promluvte si s odborníkem."

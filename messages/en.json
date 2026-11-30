@@ -257,7 +257,7 @@
     "protein": "protein",
     "none": "no pain",
     "labsOut": "{n} out of range",
-    "tipLabs": "{n} of your lab values are outside the reference range. Review them in Labs and discuss them with your doctor if needed.",
+    "tipLabs": "{n, plural, one {# of your lab values is} other {# of your lab values are}} outside the reference range. Review them in Labs and discuss them with your doctor if needed.",
     "tipSleep": "You slept under 6 hours last night. Pick a lighter session today and aim for an earlier bedtime — sleep drives recovery.",
     "tipProtein": "You are about {left} g short of today's protein target. Add it to dinner or a snack.",
     "tipTrain": "You have done {done} of {plan} planned workouts this week.",
