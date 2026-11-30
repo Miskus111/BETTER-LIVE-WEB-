@@ -37,8 +37,8 @@ export default function SciencePage() {
       <Block title="1 · Úrovně důkazů">
         <EvidenceLegend />
         <p className="text-muted mt-4 text-[14px]">
-          U {ORGANS.length} orgánů v modelu je {counts.established ?? 0} prokázaných, {counts.plausible ?? 0}{' '}
-          pravděpodobných a {counts.preliminary ?? 0} předběžných propojení živin. Živinu, kterou orgán jen
+          Propojení živin s orgány ({ORGANS.length} orgánů v modelu): prokázaná {counts.established ?? 0},
+          pravděpodobná {counts.plausible ?? 0}, předběžná {counts.preliminary ?? 0}. Živinu, kterou orgán jen
           vstřebává, ukládá nebo aktivuje (např. vitamín D v ledvinách), ukazujeme jako fyziologii, ale nikdy
           ji nepoužíváme k propojení s potravinami.
         </p>
