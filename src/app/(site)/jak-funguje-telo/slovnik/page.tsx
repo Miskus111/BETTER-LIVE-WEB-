@@ -16,6 +16,7 @@ export const metadata: Metadata = withShare(
     alternates: { canonical: '/jak-funguje-telo/slovnik' },
   },
   '/jak-funguje-telo/slovnik',
+  { ownImage: true },
 )
 
 const GROUPS: { id: GlossaryTerm['group']; label: string; intro: string }[] = [
