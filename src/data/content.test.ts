@@ -30,6 +30,21 @@ describe('educational content', () => {
     const all = [...COMPOUNDS.map((c) => c.slug), ...Object.values(SUPPLEMENT_SLUGS)]
     expect(new Set(all).size).toBe(all.length)
   })
+  it('every body guide is linked from at least one other guide (no guide reachable only from the list)', () => {
+    const linked = new Set(
+      BODY_GUIDES.flatMap((g) =>
+        g.related
+          .map((r) => r.href)
+          .filter((h) => h.startsWith('/jak-funguje-telo/') && h !== `/jak-funguje-telo/${g.slug}`),
+      ),
+    )
+    expect(BODY_GUIDES.filter((g) => !linked.has(`/jak-funguje-telo/${g.slug}`)).map((g) => g.slug)).toEqual(
+      [],
+    )
+  })
+  it('a guide shows at most five related links', () => {
+    expect(BODY_GUIDES.filter((g) => g.related.length > 5).map((g) => g.slug)).toEqual([])
+  })
   it('every body guide is complete and links only to pages that exist', () => {
     for (const g of BODY_GUIDES) {
       expect(g.tldr.length, g.slug).toBeGreaterThanOrEqual(2)
