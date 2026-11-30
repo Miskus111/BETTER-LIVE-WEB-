@@ -79,6 +79,15 @@ test('a guide changed in substance tells search engines (sitemap lastmod and Art
   expect(ld.find((x) => x['@type'] === 'Article').dateModified).toMatch(/^2026-11-29/)
 })
 
+test('a guide links the glossary terms it explains, straight to their definition', async ({ page }) => {
+  await page.goto('/jak-funguje-telo/cukr-a-inzulin')
+  const term = page.getByTestId('guide-terms').getByRole('link').first()
+  const href = await term.getAttribute('href')
+  expect(href).toMatch(/^\/jak-funguje-telo\/slovnik#.+/)
+  await term.click()
+  await expect(page.locator(`[id="${href!.split('#')[1]}"]`)).toBeInViewport()
+})
+
 test('a food page links similar foods of the same group', async ({ page }) => {
   await page.goto('/food/beef-tenderloin')
   const links = page.getByTestId('similar-foods').getByRole('link')
