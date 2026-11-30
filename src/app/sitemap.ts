@@ -6,6 +6,7 @@ import { SITE } from '@/lib/site'
 import { SUPPLEMENT_NUTRIENTS, supplementHref } from '@/data/supplements'
 import { COMPOUNDS } from '@/data/compounds'
 import { BODY_GUIDES } from '@/data/body-guides'
+import { GUIDE_CHANGED } from '@/data/published'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`
@@ -22,11 +23,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u('/jak-funguje-telo'), priority: 0.9 },
     { url: u('/jak-funguje-telo/kviz'), priority: 0.7 },
     { url: u('/jak-funguje-telo/slovnik'), priority: 0.7 },
-    { url: u('/nastroje'), priority: 0.8 },
+    { url: u('/nastroje'), priority: 0.8, lastModified: new Date('2026-11-29') }, // sixth calculator (waist)
     ...BODY_GUIDES.map((g) => ({
       url: u(`/jak-funguje-telo/${g.slug}`),
       priority: 0.8,
-      lastModified: foodPicksForGuide(g.slug, FOODS) ? new Date('2026-11-23') : guidesUpdated,
+      lastModified: GUIDE_CHANGED[g.slug]
+        ? new Date(GUIDE_CHANGED[g.slug])
+        : foodPicksForGuide(g.slug, FOODS)
+          ? new Date('2026-11-23')
+          : guidesUpdated,
     })),
     { url: u('/jak-doporucujeme'), priority: 0.4 },
     { url: u('/looksmaxing'), priority: 0.7 },

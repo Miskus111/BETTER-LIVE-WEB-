@@ -66,6 +66,19 @@ test('search finds organs, nutrients, foods and pages', async ({ page }) => {
   await expect(page).toHaveURL(/\/doplnky\/kreatin/)
 })
 
+test('a guide changed in substance tells search engines (sitemap lastmod and Article dateModified)', async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toMatch(/bmi-a-pas<\/loc>\s*<lastmod>2026-11-29/)
+  await page.goto('/jak-funguje-telo/bmi-a-pas')
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .map((x) => JSON.parse(x))
+    .flat()
+  expect(ld.find((x) => x['@type'] === 'Article').dateModified).toMatch(/^2026-11-29/)
+})
+
 test('guide pages describe their myths as FAQ structured data', async ({ page }) => {
   await page.goto('/jak-funguje-telo/hubnuti-a-energie')
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents()
