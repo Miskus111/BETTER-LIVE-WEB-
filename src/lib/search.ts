@@ -142,6 +142,7 @@ export const SEARCH_INDEX: SearchItem[] = [
     subtitle: '10 otázek o těle s vysvětlením',
     href: '/jak-funguje-telo/kviz',
     text: 'kvíz mýtus fakt test otázky',
+    aliases: 'mýty mýtus fakty kvíz test',
   },
   {
     kind: 'Stránka',
@@ -158,6 +159,7 @@ export const SEARCH_INDEX: SearchItem[] = [
     subtitle: `Kalkulačka · podle: ${t.basis}`,
     href: `/jak-funguje-telo/${t.guide}#try`,
     text: `${t.title} ${t.text} kalkulačka spočítat`,
+    aliases: t.keywords,
   })),
   ...GLOSSARY.map((t) => ({
     kind: 'Pojem' as const,
