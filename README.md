@@ -27,7 +27,7 @@ npm run dev            # http://localhost:3000
 | `npm run check:deploy`     | Po nasazení: ověří živý web zvenku (stránky, sitemap, hlavičky, staré adresy aplikace vedou do aplikace) |
 | `npm run check:unused`     | Selže, když nějaký soubor v `src/` nepoužívá žádná stránka ani skript (testy se nepočítají)              |
 | `npm run check:data`       | Validace dat a vědeckých pravidel (zakázaná tvrzení CZ/EN, reference, formy)                             |
-| `npm run check:sources`    | Každá citace z PubMed vede na studii, kterou jmenuje (autor a rok; internet)                             |
+| `npm run check:sources`    | Každá citace z PubMed vede na studii, kterou jmenuje (autor a rok), a žádný jiný zdroj nezmizel (internet) |
 | `npm run review:doc`       | Podklad pro lékařskou kontrolu (`docs/lekarska-kontrola.md` + `.docx`); CI hlídá, že je aktuální         |
 | `npm run check:links`      | Ověří, že všechny odkazy na obchody fungují (vyžaduje internet)                                          |
 | `npm run foods:build`      | Postaví databázi potravin z USDA FDC podle `scripts/foods/selection.csv`                                 |

@@ -1,5 +1,6 @@
 /**
- * npm run check:sources — every PubMed citation must point to the study it names.
+ * npm run check:sources — every PubMed citation must point to the study it names, and no other source link
+ * (EFSA, WHO, NICE, journals…) may be gone.
  * Fetches author and year for each PMID from NCBI E-utilities and compares them with the citation text
  * ("Drake a kol. (2013) …"). Group authors (societies, consensus panels) are skipped. Needs internet.
  */
@@ -11,8 +12,10 @@ import * as reference from '../src/data/reference'
 import * as sources from '../src/data/sources'
 import * as glossary from '../src/data/glossary'
 import * as looks from '../src/data/looksmaxing'
+import { checkUrls, report } from './url-check'
 
 const cites = new Map<string, string>() // pmid → citation title
+const links = new Set<string>() // every other source URL
 const walk = (x: unknown, seen = new Set<unknown>()) => {
   if (!x || typeof x !== 'object' || seen.has(x)) return
   seen.add(x)
@@ -20,6 +23,7 @@ const walk = (x: unknown, seen = new Set<unknown>()) => {
   const o = x as Record<string, unknown>
   const id = typeof o.url === 'string' ? /pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(o.url)?.[1] : undefined
   if (id) cites.set(id, String(o.title ?? ''))
+  else if (typeof o.url === 'string' && /^https?:\/\//.test(o.url)) links.add(o.url)
   for (const v of Object.values(o)) walk(v, seen)
 }
 for (const m of [guides, absorption, compounds, organs, reference, sources, glossary, looks]) walk(m)
@@ -55,12 +59,16 @@ async function main() {
       problems.push(`${id}: PubMed first author ${first} — "${title}"`)
   }
 
-  if (problems.length) {
-    console.error(problems.join('\n'))
-    console.error(`\n✗ ${problems.length} of ${cites.size} PubMed citations don't match`)
-    process.exit(1)
-  }
-  console.log(`✓ ${cites.size} PubMed citations match their study (author and year)`)
+  if (problems.length)
+    console.error(
+      problems.join('\n') + `\n✗ ${problems.length} of ${cites.size} PubMed citations don't match\n`,
+    )
+  else console.log(`✓ ${cites.size} PubMed citations match their study (author and year)\n`)
+
+  const gone = report(await checkUrls([...links]), false)
+  if (gone) console.error(`✗ ${gone} of ${links.size} other source links are gone`)
+  else console.log(`✓ none of ${links.size} other source links is gone`)
+  if (problems.length || gone) process.exit(1)
 }
 
 main().catch((e) => {
