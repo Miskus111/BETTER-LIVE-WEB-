@@ -714,10 +714,20 @@ test('a clicked organ shows its glow, not a browser focus rectangle', async ({ p
 })
 
 test('old app addresses send visitors to the app; public pages are static', async ({ request }) => {
-  for (const path of ['/login', '/today', '/train', '/eat/explore', '/signup']) {
+  // the same path on the app, in one hop: '/today' once went to '…/today/' and the app had to redirect again
+  const to: Record<string, string> = {
+    '/login': '/login',
+    '/today': '/today',
+    '/train': '/train',
+    '/eat/explore': '/eat/explore',
+    '/eat?add=broccoli': '/eat?add=broccoli',
+    '/signup': '/login?mode=signup',
+  }
+  for (const [path, target] of Object.entries(to)) {
     const res = await request.get(path, { maxRedirects: 0 })
     expect([307, 308], path).toContain(res.status())
-    expect(res.headers()['location'], path).toMatch(/^https?:\/\//)
+    const location = new URL(res.headers()['location'])
+    expect(location.pathname + location.search, path).toBe(target)
   }
   // a statically rendered page is cacheable (a dynamic one is sent with no-store)
   const home = await request.get('/')

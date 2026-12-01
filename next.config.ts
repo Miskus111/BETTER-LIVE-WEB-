@@ -54,7 +54,12 @@ const nextConfig: NextConfig = {
       { source: '/our-standard', destination: '/jak-doporucujeme', permanent: true },
       { source: '/signup', destination: `${APP_URL}/login?mode=signup`, permanent: false },
       { source: '/register', destination: `${APP_URL}/login?mode=signup`, permanent: false },
-      ...APP_PATHS.map((source) => ({ source, destination: `${APP_URL}${source}`, permanent: false })),
+      // '/today/:path*' alone sent '/today' to '…/today/' on Vercel (one more redirect on the app): exact path first
+      ...APP_PATHS.flatMap((source) =>
+        source.endsWith('/:path*')
+          ? [source.slice(0, -'/:path*'.length), source.replace(/\*$/, '+')]
+          : [source],
+      ).map((source) => ({ source, destination: `${APP_URL}${source}`, permanent: false })),
       // renamed food ids (see FOOD_ID_ALIASES in src/data/foods.ts)
       { source: '/food/seaweed-nori', destination: '/food/spirulina', permanent: true },
       { source: '/food/yeast-nutritional', destination: '/food/yeast-dry', permanent: true },
